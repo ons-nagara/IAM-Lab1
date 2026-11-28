@@ -31,8 +31,8 @@ a{color:var(--blue)}
 .meta b{color:var(--ink);font-weight:600}
 .lead{font-size:18px;margin-top:18px;max-width:78ch}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-nav .scroll{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
-#theme{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
+nav .scroll{display:flex;justify-content:safe center;gap:4px;align-items:center;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+#theme{margin-left:12px;flex:none;display:flex;gap:8px;align-items:center}
 nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 12px;border-radius:6px}
 nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
 .scroll{overflow-x:auto}
@@ -87,6 +87,8 @@ footer{font-size:14px;color:var(--mute)}
 .qa:nth-of-type(2n){border-left-color:var(--och)}
 .alt{background:var(--panel)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:220px}}
+.top .wrap{text-align:center}.top .lead{margin-inline:auto}.meta{justify-content:center}
+.wrap>h2,.wrap>h3{text-align:center}.wrap>h2+p{text-align:center;margin-inline:auto}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grid2,.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.wide{display:none}.narrow{display:block}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
@@ -107,8 +109,8 @@ footer{font-size:14px;color:var(--mute)}
   <p class="lead">We deployed a new Active Directory forest, <b>lab.local</b>, on the Windows Server 2022 controller <b>SRV-VDC</b> (dc-01). It is the single, Tier-0 source of identities for the whole IAM platform: midPoint governs the accounts, Keycloak federates them for single sign-on, and HashiCorp Vault brokers privileged access.</p>
   <div class="meta">
    <span>Lab 1 · <b>Directory Deployment</b></span>
-   <span>Deliverable <b>IAM_Architecture_Concepts_Gx</b></span>
-   <span>Group <b>Gx</b> · Ons Nagara, Wassim, Moez, Arij</span>
+   <span>Deliverable <b>IAM_Architecture_Concepts_G2</b></span>
+   <span>Group <b>G2</b> · Ons Nagara, Wassim Saadli, Bilal El Eter, Moez Touil, Dhia Eddine Djebbi, Arij Ben Salem</span>
    <span><b>ESPRIT</b> · 4CCE · 2026–2027</span>
   </div>
  </div>
@@ -158,7 +160,7 @@ footer{font-size:14px;color:var(--mute)}
    <text x="550" y="278" text-anchor="middle" font-size="13" fill="var(--mute)">AD DS · DNS · DHCP · 192.168.1.10</text>
 
    <use href="#nd" x="60" y="385"/><text x="175" y="418" text-anchor="middle" font-weight="600" font-size="16">Keycloak · SSO and MFA</text><text x="175" y="440" text-anchor="middle" font-size="13" fill="var(--mute)">IDP01 · realm lab, TOTP</text>
-   <use href="#nd" x="435" y="385"/><text x="550" y="418" text-anchor="middle" font-weight="600" font-size="16">Clients CL01–CL04</text><text x="550" y="440" text-anchor="middle" font-size="13" fill="var(--mute)">Windows, domain-joined</text>
+   <use href="#nd" x="435" y="385"/><text x="550" y="418" text-anchor="middle" font-weight="600" font-size="16">Clients CL01–CL06</text><text x="550" y="440" text-anchor="middle" font-size="13" fill="var(--mute)">Windows, domain-joined</text>
    <use href="#nd" x="810" y="385"/><text x="925" y="418" text-anchor="middle" font-weight="600" font-size="16">HashiCorp Vault · PAM</text><text x="925" y="440" text-anchor="middle" font-size="13" fill="var(--mute)">PAM01 · secrets, rotation, audit</text>
 
    <use href="#nd" x="60" y="525"/><text x="175" y="558" text-anchor="middle" font-weight="600" font-size="16">Web applications</text><text x="175" y="580" text-anchor="middle" font-size="13" fill="var(--mute)">PI apps, midPoint UI, Vault UI</text>
@@ -184,7 +186,7 @@ footer{font-size:14px;color:var(--mute)}
    <div class="narr">① LDAPS 636 · provisioning</div>
    <div class="nnode t0"><b>Active Directory · lab.local</b>SRV-VDC · Windows Server 2022 · AD DS, DNS, DHCP · 192.168.1.10</div>
    <div class="narr">② LDAPS 636 → Keycloak (IDP01) → OIDC/SAML + TOTP → web apps</div>
-   <div class="narr">③ Kerberos 88 · DNS 53 · GPO → clients CL01–CL04 ← domain users</div>
+   <div class="narr">③ Kerberos 88 · DNS 53 · GPO → clients CL01–CL06 ← domain users</div>
    <div class="narr">④ LDAPS 636 → Vault (PAM01) → JIT credentials → adm-* accounts</div>
    <div class="nnode"><b>PingCastle</b>read-only AD audit</div>
   </div>
@@ -220,7 +222,7 @@ footer{font-size:14px;color:var(--mute)}
      <tr><td data-l="VM" class="nw">IGA01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">midPoint (IGA)</td><td data-l="Status"><span class="chip todo">Planned (Lab 2)</span></td></tr>
      <tr><td data-l="VM" class="nw">IDP01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">Keycloak</td><td data-l="Status"><span class="chip todo">Planned (Lab 3)</span></td></tr>
      <tr><td data-l="VM" class="nw">PAM01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">HashiCorp Vault</td><td data-l="Status"><span class="chip todo">Planned (Lab 4)</span></td></tr>
-     <tr><td data-l="VM" class="nw">CL01–CL04</td><td data-l="OS">Windows client</td><td data-l="Purpose">One domain-joined client per member</td><td data-l="Status"><span class="chip todo">Planned</span></td></tr>
+     <tr><td data-l="VM" class="nw">CL01–CL06</td><td data-l="OS">Windows client</td><td data-l="Purpose">One domain-joined client per member</td><td data-l="Status"><span class="chip todo">Planned</span></td></tr>
     </tbody>
    </table></div>
   </div>
@@ -305,7 +307,7 @@ footer{font-size:14px;color:var(--mute)}
    <p style="margin-top:14px;font-size:15px">Groups follow the AGDLP naming <code>GG_</code> (global groups by business function). Service and admin accounts are kept out of the user OUs so that GPOs and delegations never apply to them by accident.</p>
   </div>
   <div class="tree" aria-label="OU structure"><span class="ou">lab.local</span>
-├── <span class="ou">Employees</span>        <span class="c">employee accounts, reserved for IGA provisioning</span>
+├── <span class="ou">Employees</span>        <span class="c">E001–E003, provisioned from HR</span>
 ├── <span class="ou">Students</span>         <span class="c">group members' day-to-day accounts</span>
 ├── <span class="ou">Groups</span>           <span class="c">GG_Engineering, GG_Finance</span>
 ├── <span class="ou">ServiceAccounts</span>  <span class="c">midpoint-srv (delegated, LDAPS bind)</span>
@@ -321,12 +323,15 @@ footer{font-size:14px;color:var(--mute)}
  <div class="scroll"><table class="stack">
   <thead><tr><th>Type</th><th>Name</th><th>Location</th><th>Purpose</th><th>Status</th></tr></thead>
   <tbody>
-   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">ons, wassim, moez, arij</td><td data-l="Location">OU=Students</td><td data-l="Purpose">Members' standard accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E001 · Alice Martin</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Engineering, Security Engineer · GG_Engineering</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E002 · Bob Chen</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Finance, Analyst · GG_Finance</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E003 · Sara Ben Ali</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Engineering, DevOps Engineer · GG_Engineering</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name">ons, wassim, bilal, moez, dhia, arij</td><td data-l="Location">OU=Students</td><td data-l="Purpose">Members' standard accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Engineering</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Engineering access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Finance</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Finance access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Tier0_Admins</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Member of Domain Admins; holds adm-* only</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
    <tr><td data-l="Type">Admin</td><td data-l="Name" class="nw">Administrator</td><td data-l="Location">CN=Users</td><td data-l="Purpose">Built-in break-glass account, not used daily</td><td data-l="Status"><span class="chip done">Exists</span></td></tr>
-   <tr><td data-l="Type">Admin</td><td data-l="Name" class="nw">adm-ons, adm-wassim, adm-moez, adm-arij</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Named admin accounts, separate from daily accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">Admin</td><td data-l="Name">adm-ons, adm-wassim, adm-bilal, adm-moez, adm-dhia, adm-arij</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Named admin accounts, separate from daily accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
    <tr><td data-l="Type">Service</td><td data-l="Name" class="nw">midpoint-srv</td><td data-l="Location">OU=ServiceAccounts</td><td data-l="Purpose">Dedicated bind account for the future IGA integration, rights delegated on Employees and Groups only</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
   </tbody>
  </table></div>
@@ -343,12 +348,13 @@ footer{font-size:14px;color:var(--mute)}
   <div class="step"><span class="n">Step 6</span><h3>Define the AD site and subnet</h3><p>Default site renamed Esprit-DC and lab subnet attached, so clients locate the closest DC.</p><figure><img src="img/c005.jpg" alt="Sites and Services" loading="lazy"><figcaption>Figure 5 · Site Esprit-DC with server SRV-VDC</figcaption></figure></div>
   <div class="step"><span class="n">Step 7</span><h3>Attach the lab subnet</h3><p>Subnet object linked to Esprit-DC (192.168.1.0/24 after re-addressing).</p><figure><img src="img/c006.jpg" alt="New subnet" loading="lazy"><figcaption>Figure 6 · Subnet 192.168.137.0/24 created</figcaption></figure></div>
   <div class="step"><span class="n">Step 8</span><h3>Install the DHCP role</h3><p>DHCP Server with its management tools, then authorised in AD.</p><figure><img src="img/c007.jpg" alt="DHCP role installation" loading="lazy"><figcaption>Figure 7 · DHCP Server role confirmation</figcaption></figure></div>
-  <div class="step"><span class="n">Step 9</span><h3>Create the client scope</h3><p>Pool .11 – .30 with a /24 mask for CL01–CL04, now 192.168.1.11 – 192.168.1.30.</p><figure><img src="img/c008.jpg" alt="DHCP scope range" loading="lazy"><figcaption>Figure 8 · DHCP scope address range</figcaption></figure></div>
+  <div class="step"><span class="n">Step 9</span><h3>Create the client scope</h3><p>Pool .11 – .30 with a /24 mask for CL01–CL06, now 192.168.1.11 – 192.168.1.30.</p><figure><img src="img/c008.jpg" alt="DHCP scope range" loading="lazy"><figcaption>Figure 8 · DHCP scope address range</figcaption></figure></div>
   <div class="step"><span class="n">Step 10</span><h3>Set the default gateway option</h3><p>Router option 003 = 192.168.1.1 so clients reach outside the lab.</p><figure><img src="img/c010.jpg" alt="DHCP router option" loading="lazy"><figcaption>Figure 9 · Router (default gateway) option</figcaption></figure></div>
   <div class="step"><span class="n">Step 11</span><h3>Build the OU structure</h3><p>OUs created with <i>Protect from accidental deletion</i> enabled.</p><figure><img src="img/c011.jpg" alt="New OU Students" loading="lazy"><figcaption>Figure 10 · Creating OU Students under lab.local</figcaption></figure></div>
   <div class="step"><span class="n">Step 12</span><h3>Create the security groups</h3><p>GG_Engineering and GG_Finance, global security groups in OU Groups.</p><figure><img src="img/c013.jpg" alt="Groups OU" loading="lazy"><figcaption>Figure 11 · Groups in OU=Groups</figcaption></figure></div>
-  <div class="step"><span class="n">Step 13</span><h3>Create the service account</h3><p><code>midpoint-srv</code> in OU ServiceAccounts, then rights delegated with <code>dsacls</code> on OU Employees and OU Groups only.</p><figure><img src="img/c014.jpg" alt="ServiceAccounts OU" loading="lazy"><figcaption>Figure 12 · midpoint-srv and the full OU tree</figcaption></figure></div>
-  <div class="step"><span class="n">Step 14</span><h3>Complete OUs and administrative accounts</h3><p>OUs Servers and Privileged, adm-* accounts in GG_Tier0_Admins, members' standard accounts in Students (annex script).</p><div class="pending">Screenshot to add: output of the evidence commands in the annex</div></div>
+  <div class="step"><span class="n">Step 13</span><h3>Create the user accounts</h3><p>Employee accounts E001, E002 and E003 created in OU Employees with their department, title and mail, and placed in their department group (GG_Engineering or GG_Finance). They were provisioned automatically from the HR file through midPoint; the details are in the Lab 2 report.</p><figure><img src="img/c110.jpg" alt="Get-ADUser output for E001 to E003" loading="lazy"><figcaption>Figure 12 · Users of OU=Employees with attributes and group membership</figcaption></figure></div>
+  <div class="step"><span class="n">Step 14</span><h3>Create the service account</h3><p><code>midpoint-srv</code> in OU ServiceAccounts, then rights delegated with <code>dsacls</code> on OU Employees and OU Groups only.</p><figure><img src="img/c014.jpg" alt="ServiceAccounts OU" loading="lazy"><figcaption>Figure 13 · midpoint-srv and the full OU tree</figcaption></figure></div>
+  <div class="step"><span class="n">Step 15</span><h3>Complete OUs and administrative accounts</h3><p>OUs Servers and Privileged, adm-* accounts in GG_Tier0_Admins, members' standard accounts in Students (annex script).</p><div class="pending">Screenshot to add: output of the evidence commands in the annex</div></div>
  </div>
 </div></section>
 
@@ -386,7 +392,7 @@ foreach ($ou in "Servers","Privileged") {
 New-ADGroup -Name "GG_Tier0_Admins" -GroupScope Global -GroupCategory Security -Path "OU=Privileged,$base"
 Add-ADGroupMember -Identity "Domain Admins" -Members "GG_Tier0_Admins"
 $pwd = Read-Host "Initial password" -AsSecureString
-foreach ($m in "ons","wassim","moez","arij") {
+foreach ($m in "ons","wassim","bilal","moez","dhia","arij") {
   New-ADUser -Name $m -SamAccountName $m -UserPrincipalName "$m@lab.local" -Path "OU=Students,$base" -AccountPassword $pwd -Enabled $true -ChangePasswordAtLogon $true
   New-ADUser -Name "adm-$m" -SamAccountName "adm-$m" -UserPrincipalName "adm-$m@lab.local" -Path "OU=Privileged,$base" -AccountPassword $pwd -Enabled $true
   Add-ADGroupMember -Identity "GG_Tier0_Admins" -Members "adm-$m"
@@ -399,10 +405,10 @@ Get-ADUser -Filter * -SearchBase "DC=lab,DC=local" | Where-Object DistinguishedN
 Get-ADGroup -Filter 'Name -like "GG_*"' | Select-Object Name, GroupScope, DistinguishedName
 Get-ADGroupMember "GG_Tier0_Admins" | Select-Object SamAccountName</pre>
  <h3>Original team sketch</h3>
- <figure style="max-width:760px"><img src="img/c000.jpg" alt="First architecture sketch" loading="lazy"><figcaption>Figure 13 · First version of the architecture drawn by the team, refined above with tiers, protocols and ports</figcaption></figure>
+ <figure style="max-width:760px"><img src="img/c000.jpg" alt="First architecture sketch" loading="lazy"><figcaption>Figure 14 · First version of the architecture drawn by the team, refined above with tiers, protocols and ports</figcaption></figure>
 </div></section>
 
-<footer class="band top"><div class="wrap">IAM project · Lab 1 Directory Deployment · Group Gx · ESPRIT 4CCE 2026–2027</div></footer>
+<footer class="band top"><div class="wrap">IAM project · Lab 1 Directory Deployment · Group G2 · ESPRIT 4CCE 2026–2027</div></footer>
 
 <script>
 {
