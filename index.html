@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IAM Lab 1 Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a technical report a jury reads once, carefully
+   IDEA a scientific plate: one large annotated architecture figure, then numbered evidence plates
+   PICTURE the IAM architecture drawn as three trust bands around the lab.local forest
+   COLOUR white ground, ink #10131a, carmine for Tier 0 / AD, prussian for flows; night #0f1217
+   TYPE Literata for titles, Inter for text and labels
+   LAYOUT title + finding across the top, the figure full width beneath; evidence plates two-up on laptop, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15191c);--ink:light-dark(#15191c,#eceae4);--mute:light-dark(#6e6b64,#a9a59c);--rule:light-dark(#dad7cf,#33373b);--panel:light-dark(#faf8f4,#1c2125);--red:light-dark(#d9472b,#f0775e);--redt:light-dark(#fcefeb,#3a231d);--blue:light-dark(#3557a6,#8aa6e6);--bluet:light-dark(#eef2fa,#1f2740);--och:light-dark(#b57a06,#e2b14a);--ocht:light-dark(#f8ebcf,#3a3020);--teal:light-dark(#17798a,#5fbccc);--tealt:light-dark(#e4f1f3,#18313a);--grn:light-dark(#23805f,#5fd39a);--grnt:light-dark(#edf6f2,#18332a);--pur:light-dark(#8e3b8a,#d28ad0);--dark:#15191c;--ok:var(--grn);--warn:var(--och)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Literata,Georgia,serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,34px);font-weight:700;margin-bottom:14px}
+h3{font-size:20px;font-weight:600;margin:26px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--blue)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{border-bottom:1px solid var(--rule)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:18px 0 0;color:var(--mute);font-size:15px}
+.meta b{color:var(--ink);font-weight:600}
+.lead{font-size:18px;margin-top:18px;max-width:78ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 12px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
+.scroll{overflow-x:auto}
+.fig{border:1px solid var(--rule);border-radius:10px;background:var(--panel);padding:10px}
+.fig svg{display:block;width:100%;height:auto}
+svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ink)}
+svg .lab{paint-order:stroke;stroke:var(--panel);stroke-width:5px;font-size:13px;fill:var(--blue);font-weight:500}
+svg .bandt{font-size:13px;fill:var(--mute);font-weight:600}
+.narrow{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:14px;color:var(--mute)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:16px 18px;background:var(--bg)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{font-size:15px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td code,p code,li code{font-size:14px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+.chip{display:inline-block;font-size:13px;padding:2px 8px;border-radius:20px;white-space:nowrap;font-weight:500}
+.done{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.todo{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.alt{background:var(--panel);border-block:1px solid var(--rule)}
+.qa{border-left:3px solid var(--blue);padding:2px 0 2px 18px;margin:22px 0}
+.qa h3{margin-top:0}
+.tree{font:14px/1.75 ui-monospace,Consolas,monospace;background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;overflow-x:auto;white-space:pre}
+.tree .ou{color:var(--blue);font-weight:600}.tree .t0{color:var(--red);font-weight:600}.tree .c{color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin-top:20px}
+.step{display:flex;flex-direction:column;gap:10px}
+.step .n{font-family:Literata,Georgia,serif;font-size:15px;color:var(--red);font-weight:700}
+.step h3{margin:0;font-size:19px}
+.step p{font-size:15px;margin:0}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px;background:#000}
+figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.pending{border:2px dashed var(--warn);border-radius:8px;padding:22px 16px;color:var(--warn);font-size:14px;text-align:center;background:color-mix(in srgb,var(--warn) 6%,transparent)}
+pre{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font:13.5px/1.6 ui-monospace,Consolas,monospace;overflow-x:auto;margin:0}
+.codehead{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+button{font:inherit;font-size:14px;padding:10px 16px;min-height:44px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{background:var(--panel)}button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ul{padding-left:20px;margin:0 0 12px}li{margin-bottom:6px;max-width:70ch}
+footer{font-size:14px;color:var(--mute)}
+.eb{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--red);margin-bottom:10px}
+.c-blue{color:var(--blue)}.c-och{color:var(--och)}.c-grn{color:var(--grn)}.c-pur{color:var(--pur)}.c-teal{color:var(--teal)}.c-mute{color:var(--mute)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero svg{width:100%;height:auto;max-height:300px}
+.grid3 .card:nth-child(6n+1){background:var(--redt)}.grid3 .card:nth-child(6n+2){background:var(--ocht)}.grid3 .card:nth-child(6n+3){background:var(--grnt)}.grid3 .card:nth-child(6n+4){background:var(--bluet)}.grid3 .card:nth-child(6n+5){background:var(--tealt)}.grid3 .card:nth-child(6n){background:var(--redt)}
+.grid3 .card h3{color:var(--ink)}
+.callout{background:var(--redt);border:1px solid color-mix(in srgb,var(--red) 30%,transparent);border-radius:10px;padding:14px 18px;margin-top:18px}.callout p{margin:0;max-width:none}
+.qa:nth-of-type(2n){border-left-color:var(--och)}
+.alt{background:var(--panel)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:220px}}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid2,.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.wide{display:none}.narrow{display:block}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
+.nflow{display:flex;flex-direction:column;gap:6px}
+.nnode{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;background:var(--bg);font-size:14px}
+.nnode b{display:block;font-size:15px}
+.nnode.t0{border:2px solid var(--red);background:var(--redt)}
+.narr{font-size:13px;color:var(--blue);padding-left:14px;border-left:2px solid var(--blue);margin-left:16px}
+@page{size:A4;margin:14mm}@media print{nav,button{display:none}.band{padding:18px 0}.step,.card,figure,.qa,table{break-inside:avoid}h2{break-after:avoid}#concepts,#install,#annex{break-before:page}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}figure img{max-height:75mm;object-fit:contain}body{font-size:12.5px}}
+@media(prefers-reduced-motion:no-preference){.flow{stroke-dasharray:6 6;animation:dash 1.6s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+ <div class="wrap">
+   <h1>IAM architecture and Active Directory deployment for lab.local</h1>
+  <p class="lead">We deployed a new Active Directory forest, <b>lab.local</b>, on the Windows Server 2022 controller <b>SRV-VDC</b> (dc-01). It is the single, Tier-0 source of identities for the whole IAM platform: midPoint governs the accounts, Keycloak federates them for single sign-on, and HashiCorp Vault brokers privileged access.</p>
+  <div class="meta">
+   <span>Lab 1 · <b>Directory Deployment</b></span>
+   <span>Deliverable <b>IAM_Architecture_Concepts_Gx</b></span>
+   <span>Group <b>Gx</b> · Ons Nagara, Wassim, Moez, Arij</span>
+   <span><b>ESPRIT</b> · 4CCE · 2026–2027</span>
+  </div>
+ </div>
+ </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#arch">Architecture</a><a href="#env">Environment</a><a href="#roles">AD responsibilities</a><a href="#concepts">AD concepts</a><a href="#design">AD design</a><a href="#objects">Objects</a><a href="#install">Installation</a><a href="#hardening">Best practices</a><a href="#annex">Annex</a>
+</div></nav>
+
+<section class="band" id="arch"><div class="wrap">
+ <h2>Active Directory sits at the centre: every other component consumes its identities</h2>
+ <p>The architecture is organised in three trust bands. Governance creates and audits identities, the Tier-0 band holds the authoritative directory, and the access band turns those identities into sign-ins, sessions and privileged credentials.</p>
+ <div class="fig wide" role="img" aria-label="IAM architecture diagram">
+  <svg viewBox="0 0 1100 640" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--blue)"/></marker>
+    <g id="nd"><rect width="230" height="80" rx="9" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5"/></g>
+   </defs>
+   <rect x="8" y="8" width="1084" height="148" rx="10" fill="var(--ocht)"/>
+   <rect x="8" y="166" width="1084" height="170" rx="10" fill="var(--redt)"/>
+   <rect x="8" y="346" width="1084" height="286" rx="10" fill="var(--tealt)"/>
+   <text class="bandt" x="22" y="30" style="fill:var(--och)">Governance</text>
+   <text class="bandt" x="22" y="188" style="fill:var(--red)">Tier 0 · identity source</text>
+   <text class="bandt" x="22" y="622" style="fill:var(--teal)">Access and consumption</text>
+
+   <g fill="none" stroke="var(--blue)" stroke-width="2" marker-end="url(#ar)">
+    <path class="flow" d="M270 85H433"/>
+    <path class="flow" d="M550 125V193"/>
+    <path d="M945 125V250H742" stroke-dasharray="5 5"/>
+    <path class="flow" d="M420 306V346H175V383"/>
+    <path class="flow" d="M550 306V383"/>
+    <path class="flow" d="M680 306V346H925V383"/>
+    <path class="flow" d="M175 465V523"/>
+    <path class="flow" d="M550 523V467"/>
+    <path class="flow" d="M925 465V523"/>
+   </g>
+
+   <use href="#nd" x="40" y="45"/><text x="155" y="78" text-anchor="middle" font-weight="600" font-size="16">HR source</text><text x="155" y="100" text-anchor="middle" font-size="13" fill="var(--mute)">users.csv · joiners, movers, leavers</text>
+   <use href="#nd" x="435" y="45"/><text x="550" y="78" text-anchor="middle" font-weight="600" font-size="16">midPoint · IGA</text><text x="550" y="100" text-anchor="middle" font-size="13" fill="var(--mute)">IGA01 · Ubuntu, Docker, PostgreSQL</text>
+   <rect x="830" y="45" width="230" height="80" rx="9" fill="var(--bg)" stroke="var(--rule)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="945" y="78" text-anchor="middle" font-weight="600" font-size="16">PingCastle</text><text x="945" y="100" text-anchor="middle" font-size="13" fill="var(--mute)">AD risk score from a member host</text>
+
+   <rect x="360" y="196" width="380" height="110" rx="11" fill="var(--bg)" stroke="var(--red)" stroke-width="2.5"/>
+   <text x="550" y="232" text-anchor="middle" font-weight="700" font-size="19" style="fill:var(--red)">Active Directory · lab.local</text>
+   <text x="550" y="256" text-anchor="middle" font-size="14">SRV-VDC (dc-01) · Windows Server 2022</text>
+   <text x="550" y="278" text-anchor="middle" font-size="13" fill="var(--mute)">AD DS · DNS · DHCP · 192.168.1.10</text>
+
+   <use href="#nd" x="60" y="385"/><text x="175" y="418" text-anchor="middle" font-weight="600" font-size="16">Keycloak · SSO and MFA</text><text x="175" y="440" text-anchor="middle" font-size="13" fill="var(--mute)">IDP01 · realm lab, TOTP</text>
+   <use href="#nd" x="435" y="385"/><text x="550" y="418" text-anchor="middle" font-weight="600" font-size="16">Clients CL01–CL04</text><text x="550" y="440" text-anchor="middle" font-size="13" fill="var(--mute)">Windows, domain-joined</text>
+   <use href="#nd" x="810" y="385"/><text x="925" y="418" text-anchor="middle" font-weight="600" font-size="16">HashiCorp Vault · PAM</text><text x="925" y="440" text-anchor="middle" font-size="13" fill="var(--mute)">PAM01 · secrets, rotation, audit</text>
+
+   <use href="#nd" x="60" y="525"/><text x="175" y="558" text-anchor="middle" font-weight="600" font-size="16">Web applications</text><text x="175" y="580" text-anchor="middle" font-size="13" fill="var(--mute)">PI apps, midPoint UI, Vault UI</text>
+   <use href="#nd" x="435" y="525"/><text x="550" y="558" text-anchor="middle" font-weight="600" font-size="16">Domain users</text><text x="550" y="580" text-anchor="middle" font-size="13" fill="var(--mute)">OU Employees, OU Students</text>
+   <use href="#nd" x="810" y="525"/><text x="925" y="558" text-anchor="middle" font-weight="600" font-size="16">Administrators adm-*</text><text x="925" y="580" text-anchor="middle" font-size="13" fill="var(--mute)">OU Privileged, check-out on demand</text>
+
+   <text class="lab" x="352" y="74" text-anchor="middle">CSV · live sync 60 s</text>
+   <text class="lab" x="562" y="164">① LDAPS 636 · provisioning</text>
+   <text class="lab" x="955" y="190">read-only audit</text>
+   <text class="lab" x="190" y="337">② LDAPS 636 · federation</text>
+   <text class="lab" x="562" y="374">③ Kerberos 88 · DNS 53 · GPO</text>
+   <text class="lab" x="760" y="337">④ LDAPS 636 · bind + rotation</text>
+   <text class="lab" x="187" y="500">OIDC / SAML · TOTP</text>
+   <text class="lab" x="562" y="500">interactive logon</text>
+   <text class="lab" x="937" y="500">JIT privileged credentials</text>
+  </svg>
+ </div>
+ <div class="fig narrow" aria-label="IAM architecture, vertical">
+  <div class="nflow">
+   <div class="nnode"><b>HR source</b>users.csv, joiners, movers, leavers</div>
+   <div class="narr">CSV · live sync 60 s</div>
+   <div class="nnode"><b>midPoint · IGA</b>IGA01 · Ubuntu, Docker, PostgreSQL</div>
+   <div class="narr">① LDAPS 636 · provisioning</div>
+   <div class="nnode t0"><b>Active Directory · lab.local</b>SRV-VDC · Windows Server 2022 · AD DS, DNS, DHCP · 192.168.1.10</div>
+   <div class="narr">② LDAPS 636 → Keycloak (IDP01) → OIDC/SAML + TOTP → web apps</div>
+   <div class="narr">③ Kerberos 88 · DNS 53 · GPO → clients CL01–CL04 ← domain users</div>
+   <div class="narr">④ LDAPS 636 → Vault (PAM01) → JIT credentials → adm-* accounts</div>
+   <div class="nnode"><b>PingCastle</b>read-only AD audit</div>
+  </div>
+ </div>
+ <div class="legend">
+  <span><i style="background:var(--redt);border:2px solid var(--red)"></i>Tier 0 asset: compromise means domain compromise</span>
+  <span><i style="background:var(--blue)"></i>Encrypted identity flow, numbered by integration</span>
+  <span><i style="border:2px dashed var(--mute)"></i>Optional audit component</span>
+ </div>
+
+ <h3>Components and design choices</h3>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Component</th><th>Product</th><th>Host</th><th>Role in the platform</th><th>Why we chose it</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Component">Identity source</td><td data-l="Product">Active Directory DS</td><td data-l="Host" class="nw">SRV-VDC</td><td data-l="Role">Authoritative store of users, groups and computers; Kerberos authentication; DNS; GPO</td><td data-l="Why">De facto enterprise directory; every other tool has a native AD/LDAP connector; Windows clients join it directly</td></tr>
+   <tr><td data-l="Component">IGA</td><td data-l="Product">Evolveum midPoint</td><td data-l="Host" class="nw">IGA01</td><td data-l="Role">Joiner/mover/leaver automation from HR, RBAC, role mining, access reviews</td><td data-l="Why">Open source, full IGA feature set (not only provisioning), first-class AD connector over LDAPS</td></tr>
+   <tr><td data-l="Component">IAM / SSO</td><td data-l="Product">Keycloak</td><td data-l="Host" class="nw">IDP01</td><td data-l="Role">Single sign-on for web apps through OIDC and SAML, MFA with TOTP</td><td data-l="Why">Open source, standards-based, LDAP user federation to AD so passwords stay in one place</td></tr>
+   <tr><td data-l="Component">PAM</td><td data-l="Product">HashiCorp Vault</td><td data-l="Host" class="nw">PAM01</td><td data-l="Role">Stores and rotates privileged credentials, issues them just in time, keeps an audit log</td><td data-l="Why">LDAP secrets engine rotates AD passwords natively; policy-as-code; strong audit trail</td></tr>
+   <tr><td data-l="Component">HR source</td><td data-l="Product">CSV file</td><td data-l="Host" class="nw">IGA01</td><td data-l="Role">Simulates the HR system that decides who joins, moves and leaves</td><td data-l="Why">Keeps the lab self-contained while reproducing a real authoritative source</td></tr>
+  </tbody>
+ </table></div>
+ <div class="callout"><p>Design principles behind these choices: <b>one source of truth</b> (identities are created once in AD, through midPoint), <b>no clear-text protocols</b> (every integration uses LDAPS 636 or HTTPS), <b>least privilege</b> (each tool binds with its own delegated service account), and <b>tiering</b> (only Tier-0 admins may administer the DC; their passwords live in Vault).</p></div>
+</div></section>
+
+<section class="band alt" id="env"><div class="wrap">
+ <h2>Phase 0: all machines share the 192.168.1.0/24 lab network</h2>
+ <div class="grid2">
+  <div>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>VM</th><th>OS</th><th>Purpose</th><th>Status</th></tr></thead>
+    <tbody>
+     <tr><td data-l="VM" class="nw">dc-01 (SRV-VDC)</td><td data-l="OS">Windows Server 2022, 2 GB RAM, 60 GB</td><td data-l="Purpose">Domain controller, DNS, DHCP</td><td data-l="Status"><span class="chip done">Deployed</span></td></tr>
+     <tr><td data-l="VM" class="nw">IGA01</td><td data-l="OS">Ubuntu, 4 GB RAM, 2 vCPU</td><td data-l="Purpose">midPoint in Docker</td><td data-l="Status"><span class="chip done">Deployed (Lab 2)</span></td></tr>
+     <tr><td data-l="VM" class="nw">IDP01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">Keycloak</td><td data-l="Status"><span class="chip todo">Planned (Lab 3)</span></td></tr>
+     <tr><td data-l="VM" class="nw">PAM01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">HashiCorp Vault</td><td data-l="Status"><span class="chip todo">Planned (Lab 4)</span></td></tr>
+     <tr><td data-l="VM" class="nw">CL01–CL04</td><td data-l="OS">Windows client</td><td data-l="Purpose">One domain-joined client per member</td><td data-l="Status"><span class="chip todo">Planned</span></td></tr>
+    </tbody>
+   </table></div>
+  </div>
+  <div>
+   <div class="scroll"><table>
+    <thead><tr><th>Network setting</th><th>Value</th></tr></thead>
+    <tbody>
+     <tr><td>Subnet</td><td class="nw">192.168.1.0/24 (bridged)</td></tr>
+     <tr><td>Gateway</td><td class="nw">192.168.1.1</td></tr>
+     <tr><td>Domain controller</td><td class="nw">192.168.1.10 (static)</td></tr>
+     <tr><td>DHCP pool for clients</td><td class="nw">192.168.1.11 – .30</td></tr>
+     <tr><td>DNS for every member</td><td>SRV-VDC (AD-integrated DNS)</td></tr>
+     <tr><td>AD site</td><td>Esprit-DC, linked to 192.168.1.0/24</td></tr>
+    </tbody>
+   </table></div>
+   <p style="margin-top:12px;font-size:15px">The DC was first installed on <code>192.168.137.0/24</code> (the screenshots in Phase 3 show this first plan), then moved to <code>192.168.1.0/24</code> on a bridged adapter so every VM, including midPoint, sits on the same network. Static IP, DHCP scope and site subnet follow the new range.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="roles"><div class="wrap">
+ <h2>Phase 1: what Active Directory is responsible for in our infrastructure</h2>
+ <div class="grid3">
+  <div class="card"><h3>Authoritative identity store</h3><p>Holds every user, group, computer and service account. midPoint writes here; Keycloak and Vault only read or bind.</p></div>
+  <div class="card"><h3>Authentication</h3><p>Kerberos (88) for domain clients; LDAPS (636) binds for Keycloak federation, Vault and midPoint.</p></div>
+  <div class="card"><h3>Authorization</h3><p>Security groups such as <code>GG_Engineering</code> and <code>GG_Finance</code> carry access; midPoint roles map one-to-one to them.</p></div>
+  <div class="card"><h3>Policy and configuration</h3><p>GPOs apply password and lockout policy, security baselines and audit settings to every joined machine.</p></div>
+  <div class="card"><h3>Name resolution and addressing</h3><p>AD-integrated DNS publishes the SRV records clients need to find the DC; DHCP hands out the client range.</p></div>
+  <div class="card"><h3>Delegated administration</h3><p>OUs let us delegate narrow rights, for example <code>midpoint-srv</code> may only manage OU Employees and OU Groups.</p></div>
+ </div>
+ <h3>How the components interact</h3>
+ <ul>
+  <li><b>① midPoint → AD:</b> HR changes become AD account creations, attribute updates, group changes and disables, over LDAPS with the delegated account <code>midpoint-srv</code>.</li>
+  <li><b>② Keycloak → AD:</b> LDAP user federation (read-only) so users sign in to web apps with their AD password, plus a TOTP second factor.</li>
+  <li><b>③ Clients → AD:</b> domain join, Kerberos logon, GPO application and DNS.</li>
+  <li><b>④ Vault → AD:</b> LDAP secrets engine binds to AD to rotate the passwords of <code>adm-*</code> accounts and hand them out just in time.</li>
+ </ul>
+</div></section>
+
+<section class="band alt" id="concepts"><div class="wrap">
+ <h2>Phase 2: understanding Active Directory</h2>
+ <div class="grid2">
+  <div>
+   <div class="qa"><h3>1. What is Active Directory, and what is its primary role?</h3>
+    <p>Active Directory Domain Services is Microsoft's directory service. It stores the objects of a network (users, groups, computers, service accounts, policies) in a hierarchical, replicated database (<code>NTDS.dit</code>) and exposes them through LDAP.</p>
+    <p>Its primary role is to be the <b>central authority for identity</b>: it authenticates users and machines (Kerberos, NTLM), authorises them through group memberships checked against permissions, and applies configuration through Group Policy.</p></div>
+   <div class="qa"><h3>2. What is a domain? Example for our lab</h3>
+    <p>A domain is a logical administrative and security boundary: all its objects share one directory database, one set of policies (password, lockout) and one namespace, and its domain controllers trust each other. A domain is named with a DNS name and belongs to a forest.</p>
+    <p>Our lab uses <b><code>lab.local</code></b> (NetBIOS name <code>LAB</code>), the root and only domain of a new forest.</p></div>
+  </div>
+  <div>
+   <div class="qa"><h3>3. What is the role of a Domain Controller?</h3>
+    <p>A DC is a server running AD DS that holds a writable copy of the domain database. It acts as the Kerberos Key Distribution Center (issues TGTs and service tickets), validates logons against the password and lockout policy, replicates every change to the other DCs (multi-master), and serves SYSVOL so clients download their GPOs. One DC also holds the FSMO roles. In production at least two DCs are required for redundancy.</p></div>
+   <div class="qa"><h3>4. What does centralized management mean?</h3>
+    <p>Administrators define something once, in one place, and it applies to every user and machine in scope. Examples:</p>
+    <ul>
+     <li>Account lifecycle: create, disable, unlock, reset passwords</li>
+     <li>Access: group memberships that grant rights on shares, apps and VPN</li>
+     <li>Password, lockout and Kerberos policies for the whole domain</li>
+     <li>GPOs: security baselines, firewall, software deployment, drive maps</li>
+     <li>Computer placement and domain join, DNS and DHCP</li>
+     <li>Delegation of admin rights per OU and domain-wide auditing</li>
+    </ul></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="design"><div class="wrap">
+ <h2>AD architecture: one forest, one domain, OUs that follow the IAM tiers</h2>
+ <div class="grid2">
+  <div>
+   <div class="scroll"><table>
+    <tbody>
+     <tr><th>Forest / domain</th><td><code>lab.local</code> (single-domain forest)</td></tr>
+     <tr><th>NetBIOS name</th><td><code>LAB</code></td></tr>
+     <tr><th>Domain controller</th><td>SRV-VDC, Global Catalog, DNS, DHCP</td></tr>
+     <tr><th>Functional level</th><td>Windows Server 2016 (highest offered by WS 2022)</td></tr>
+     <tr><th>AD site / subnet</th><td>Esprit-DC · 192.168.1.0/24</td></tr>
+     <tr><th>LDAPS</th><td>Certificate from AD CS <code>lab-SRV-VDC-CA</code>, CN=SRV-VDC.lab.local</td></tr>
+    </tbody>
+   </table></div>
+   <p style="margin-top:14px;font-size:15px">Groups follow the AGDLP naming <code>GG_</code> (global groups by business function). Service and admin accounts are kept out of the user OUs so that GPOs and delegations never apply to them by accident.</p>
+  </div>
+  <div class="tree" aria-label="OU structure"><span class="ou">lab.local</span>
+├── <span class="ou">Employees</span>        <span class="c">standard users, managed by midPoint</span>
+├── <span class="ou">Students</span>         <span class="c">group members' day-to-day accounts</span>
+├── <span class="ou">Groups</span>           <span class="c">GG_Engineering, GG_Finance</span>
+├── <span class="ou">ServiceAccounts</span>  <span class="c">midpoint-srv (delegated, LDAPS bind)</span>
+├── <span class="ou">Servers</span>          <span class="c">member servers IGA01, IDP01, PAM01</span>
+├── <span class="t0">Privileged</span>       <span class="c">adm-* accounts, GG_Tier0_Admins</span>
+└── Domain Controllers <span class="c">SRV-VDC (default OU)</span></div>
+ </div>
+ <p style="margin-top:14px;font-size:15px">The lab statement suggested <code>OU=Users</code>; we named it <b>Employees</b> because the built-in <code>CN=Users</code> container already exists and is not an OU (GPOs cannot be linked to it).</p>
+</div></section>
+
+<section class="band alt" id="objects"><div class="wrap">
+ <h2>Objects created in the directory</h2>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Type</th><th>Name</th><th>Location</th><th>Purpose</th><th>Status</th></tr></thead>
+  <tbody>
+   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E001 · Alice Martin</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Engineering, Security Engineer</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E002 · Bob Chen</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Finance, Analyst</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E003 · Sara Ben Ali</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Test identity for joiner, mover, leaver</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">ons, wassim, moez, arij</td><td data-l="Location">OU=Students</td><td data-l="Purpose">Members' standard accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Engineering</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Engineering access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Finance</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Finance access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Tier0_Admins</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Member of Domain Admins; holds adm-* only</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">Admin</td><td data-l="Name" class="nw">Administrator</td><td data-l="Location">CN=Users</td><td data-l="Purpose">Built-in break-glass account, not used daily</td><td data-l="Status"><span class="chip done">Exists</span></td></tr>
+   <tr><td data-l="Type">Admin</td><td data-l="Name" class="nw">adm-ons, adm-wassim, adm-moez, adm-arij</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Named admin accounts, separate from daily accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">Service</td><td data-l="Name" class="nw">midpoint-srv</td><td data-l="Location">OU=ServiceAccounts</td><td data-l="Purpose">midPoint bind account, full control on Employees and Groups only</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="install"><div class="wrap">
+ <h2>Phase 3: installation, step by step with evidence</h2>
+ <div class="steps">
+  <div class="step"><span class="n">Step 1</span><h3>Create the dc-01 virtual machine</h3><p>Windows Server 2022 Standard Evaluation on VMware Workstation, UEFI boot, 2 GB RAM.</p><figure><img src="img/c001.jpg" alt="dc-01 boot manager" loading="lazy"><figcaption>Figure 1 · dc-01 VM booting in VMware Workstation</figcaption></figure></div>
+  <div class="step"><span class="n">Step 2</span><h3>Give the server a static address</h3><p>192.168.1.10/24, gateway 192.168.1.1 (shown here with the first plan, .137.10). A DC must never use DHCP, or clients lose their DNS server.</p><figure><img src="img/c002.jpg" alt="Static IPv4 configuration" loading="lazy"><figcaption>Figure 2 · Static IPv4 settings on Ethernet0</figcaption></figure></div>
+  <div class="step"><span class="n">Step 3</span><h3>Rename the server before promotion</h3><p>Hostname set to SRV-VDC while still in WORKGROUP: renaming a DC afterwards is risky.</p><figure><img src="img/c003.jpg" alt="Server Manager local server properties" loading="lazy"><figcaption>Figure 3 · SRV-VDC properties before promotion</figcaption></figure></div>
+  <div class="step"><span class="n">Step 4</span><h3>Install AD DS and promote a new forest</h3><p>Role <i>Active Directory Domain Services</i>, then <i>Promote this server</i> → <i>Add a new forest</i> → root domain <code>lab.local</code>, DNS server and Global Catalog, DSRM password set.</p><div class="pending">Screenshot to add: promotion wizard or <code>Get-ADDomain</code> output (see annex)</div></div>
+  <div class="step"><span class="n">Step 5</span><h3>Verify DNS</h3><p>After promotion the DC is its own DNS server (<code>::1</code>) and forwards external names, so both lab.local and internet names resolve.</p><figure><img src="img/c004.jpg" alt="nslookup test" loading="lazy"><figcaption>Figure 4 · nslookup answered by the DC</figcaption></figure></div>
+  <div class="step"><span class="n">Step 6</span><h3>Define the AD site and subnet</h3><p>Default site renamed Esprit-DC and lab subnet attached, so clients locate the closest DC.</p><figure><img src="img/c005.jpg" alt="Sites and Services" loading="lazy"><figcaption>Figure 5 · Site Esprit-DC with server SRV-VDC</figcaption></figure></div>
+  <div class="step"><span class="n">Step 7</span><h3>Attach the lab subnet</h3><p>Subnet object linked to Esprit-DC (192.168.1.0/24 after re-addressing).</p><figure><img src="img/c006.jpg" alt="New subnet" loading="lazy"><figcaption>Figure 6 · Subnet 192.168.137.0/24 created</figcaption></figure></div>
+  <div class="step"><span class="n">Step 8</span><h3>Install the DHCP role</h3><p>DHCP Server with its management tools, then authorised in AD.</p><figure><img src="img/c007.jpg" alt="DHCP role installation" loading="lazy"><figcaption>Figure 7 · DHCP Server role confirmation</figcaption></figure></div>
+  <div class="step"><span class="n">Step 9</span><h3>Create the client scope</h3><p>Pool .11 – .30 with a /24 mask for CL01–CL04, now 192.168.1.11 – 192.168.1.30.</p><figure><img src="img/c008.jpg" alt="DHCP scope range" loading="lazy"><figcaption>Figure 8 · DHCP scope address range</figcaption></figure></div>
+  <div class="step"><span class="n">Step 10</span><h3>Set the default gateway option</h3><p>Router option 003 = 192.168.1.1 so clients reach outside the lab.</p><figure><img src="img/c010.jpg" alt="DHCP router option" loading="lazy"><figcaption>Figure 9 · Router (default gateway) option</figcaption></figure></div>
+  <div class="step"><span class="n">Step 11</span><h3>Build the OU structure</h3><p>OUs created with <i>Protect from accidental deletion</i> enabled.</p><figure><img src="img/c011.jpg" alt="New OU Students" loading="lazy"><figcaption>Figure 10 · Creating OU Students under lab.local</figcaption></figure></div>
+  <div class="step"><span class="n">Step 12</span><h3>Create the security groups</h3><p>GG_Engineering and GG_Finance, global security groups in OU Groups.</p><figure><img src="img/c013.jpg" alt="Groups OU" loading="lazy"><figcaption>Figure 11 · Groups in OU=Groups</figcaption></figure></div>
+  <div class="step"><span class="n">Step 13</span><h3>Create the service account</h3><p><code>midpoint-srv</code> in OU ServiceAccounts, then rights delegated with <code>dsacls</code> on OU Employees and OU Groups only.</p><figure><img src="img/c014.jpg" alt="ServiceAccounts OU" loading="lazy"><figcaption>Figure 12 · midpoint-srv and the full OU tree</figcaption></figure></div>
+  <div class="step"><span class="n">Step 14</span><h3>Complete OUs and administrative accounts</h3><p>OUs Servers and Privileged, adm-* accounts in GG_Tier0_Admins, members' standard accounts in Students (annex script).</p><div class="pending">Screenshot to add: output of the evidence commands in the annex</div></div>
+ </div>
+</div></section>
+
+<section class="band alt" id="hardening"><div class="wrap">
+ <h2>Best practices applied, and what production would add</h2>
+ <div class="grid2">
+  <div><h3>Applied in the lab</h3><ul>
+   <li>Static IP and self-referencing DNS on the DC</li>
+   <li>Server renamed before promotion</li>
+   <li>OUs protected from accidental deletion</li>
+   <li>Separate OUs for users, groups, services, servers and privileged accounts</li>
+   <li>Least-privilege delegation for <code>midpoint-srv</code> instead of Domain Admin</li>
+   <li>LDAPS 636 with an AD CS certificate for every integration</li>
+   <li>Named <code>adm-*</code> accounts separate from daily accounts</li>
+  </ul></div>
+  <div><h3>Next steps for a production design</h3><ul>
+   <li>A second DC for redundancy and replication</li>
+   <li>A routable namespace such as <code>ad.esprit.tn</code> instead of <code>.local</code></li>
+   <li>Fine-grained password policy and Protected Users for adm-*</li>
+   <li>LAPS for local admin passwords on clients</li>
+   <li>LDAP signing and channel binding enforced, NTLMv1 disabled</li>
+   <li>Regular PingCastle audit and fixes</li>
+  </ul></div>
+ </div>
+</div></section>
+
+<section class="band" id="annex"><div class="wrap">
+ <h2>Annex: PowerShell used to complete the structure and collect evidence</h2>
+ <div class="codehead"><b>Create OUs, admin and member accounts (run on SRV-VDC)</b><button type="button" data-copy="c1">Copy</button></div>
+<pre id="c1">Import-Module ActiveDirectory
+$base = "DC=lab,DC=local"
+foreach ($ou in "Servers","Privileged") {
+  New-ADOrganizationalUnit -Name $ou -Path $base -ProtectedFromAccidentalDeletion $true
+}
+New-ADGroup -Name "GG_Tier0_Admins" -GroupScope Global -GroupCategory Security -Path "OU=Privileged,$base"
+Add-ADGroupMember -Identity "Domain Admins" -Members "GG_Tier0_Admins"
+$pwd = Read-Host "Initial password" -AsSecureString
+foreach ($m in "ons","wassim","moez","arij") {
+  New-ADUser -Name $m -SamAccountName $m -UserPrincipalName "$m@lab.local" -Path "OU=Students,$base" -AccountPassword $pwd -Enabled $true -ChangePasswordAtLogon $true
+  New-ADUser -Name "adm-$m" -SamAccountName "adm-$m" -UserPrincipalName "adm-$m@lab.local" -Path "OU=Privileged,$base" -AccountPassword $pwd -Enabled $true
+  Add-ADGroupMember -Identity "GG_Tier0_Admins" -Members "adm-$m"
+}</pre>
+ <div class="codehead"><b>Evidence commands</b><button type="button" data-copy="c2">Copy</button></div>
+<pre id="c2">Get-ADForest | Select-Object Name, ForestMode, Domains, GlobalCatalogs
+Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode, PDCEmulator
+Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
+Get-ADUser -Filter * -SearchBase "DC=lab,DC=local" | Where-Object DistinguishedName -match "OU=" | Select-Object SamAccountName, DistinguishedName
+Get-ADGroup -Filter 'Name -like "GG_*"' | Select-Object Name, GroupScope, DistinguishedName
+Get-ADGroupMember "GG_Tier0_Admins" | Select-Object SamAccountName</pre>
+ <h3>Original team sketch</h3>
+ <figure style="max-width:760px"><img src="img/c000.jpg" alt="First architecture sketch" loading="lazy"><figcaption>Figure 13 · First version of the architecture drawn by the team, refined above with tiers, protocols and ports</figcaption></figure>
+</div></section>
+
+<footer class="band top"><div class="wrap">IAM project · Lab 1 Directory Deployment · Group Gx · ESPRIT 4CCE 2026–2027</div></footer>
+
+<script>
+{
+ for (const b of document.querySelectorAll('button[data-copy]')) {
+  b.addEventListener('click', async () => {
+   const t = document.getElementById(b.dataset.copy).textContent;
+   try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch (e) { b.textContent = 'Select and copy'; }
+   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+  });
+ }
+}
+</script>
+</body>
+</html>
