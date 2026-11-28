@@ -111,7 +111,7 @@ footer{font-size:14px;color:var(--mute)}
    <span>Lab 1 · <b>Directory Deployment</b></span>
    <span>Deliverable <b>IAM_Architecture_Concepts_G2</b></span>
    <span>Group <b>G2</b> · Ons Nagara, Wassim Saadli, Bilal El Eter, Moez Touil, Dhia Eddine Djebbi, Arij Ben Salem</span>
-   <span><b>ESPRIT</b> · 4CCE19 · 2026–2027</span>
+   <span><b>ESPRIT</b> · 4CCE · 2026–2027</span>
   </div>
  </div>
  </div>
@@ -308,7 +308,7 @@ footer{font-size:14px;color:var(--mute)}
   </div>
   <div class="tree" aria-label="OU structure"><span class="ou">lab.local</span>
 ├── <span class="ou">Employees</span>        <span class="c">E001–E003, provisioned from HR</span>
-├── <span class="ou">Students</span>         <span class="c">group members' day-to-day accounts</span>
+├── <span class="ou">Students</span>         <span class="c">members' day-to-day accounts</span>
 ├── <span class="ou">Groups</span>           <span class="c">GG_Engineering, GG_Finance</span>
 ├── <span class="ou">ServiceAccounts</span>  <span class="c">midpoint-srv (delegated, LDAPS bind)</span>
 ├── <span class="ou">Servers</span>          <span class="c">member servers IGA01, IDP01, PAM01</span>
@@ -326,12 +326,12 @@ footer{font-size:14px;color:var(--mute)}
    <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E001 · Alice Martin</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Engineering, Security Engineer · GG_Engineering</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E002 · Bob Chen</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Finance, Analyst · GG_Finance</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E003 · Sara Ben Ali</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Engineering, DevOps Engineer · GG_Engineering</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
-   <tr><td data-l="Type">User</td><td data-l="Name">ons, wassim, bilal, moez, dhia, arij</td><td data-l="Location">OU=Students</td><td data-l="Purpose">Members' standard accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">User</td><td data-l="Name">ons, wassim, bilal, moez, dhia, arij</td><td data-l="Location">OU=Students</td><td data-l="Purpose">Members' standard day-to-day accounts</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Engineering</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Engineering access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Finance</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Finance access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
-   <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Tier0_Admins</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Member of Domain Admins; holds adm-* only</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Tier0_Admins</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Member of Domain Admins; contains the adm-* accounts only</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Admin</td><td data-l="Name" class="nw">Administrator</td><td data-l="Location">CN=Users</td><td data-l="Purpose">Built-in break-glass account, not used daily</td><td data-l="Status"><span class="chip done">Exists</span></td></tr>
-   <tr><td data-l="Type">Admin</td><td data-l="Name">adm-ons, adm-wassim, adm-bilal, adm-moez, adm-dhia, adm-arij</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Named admin accounts, separate from daily accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
+   <tr><td data-l="Type">Admin</td><td data-l="Name">adm-ons, adm-wassim, adm-bilal, adm-moez, adm-dhia, adm-arij</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Named admin accounts, separate from daily accounts</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Service</td><td data-l="Name" class="nw">midpoint-srv</td><td data-l="Location">OU=ServiceAccounts</td><td data-l="Purpose">Dedicated bind account for the future IGA integration, rights delegated on Employees and Groups only</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
   </tbody>
  </table></div>
@@ -343,7 +343,7 @@ footer{font-size:14px;color:var(--mute)}
   <div class="step"><span class="n">Step 1</span><h3>Create the dc-01 virtual machine</h3><p>Windows Server 2022 Standard Evaluation on VMware Workstation, UEFI boot, 2 GB RAM.</p><figure><img src="img/c001.jpg" alt="dc-01 boot manager" loading="lazy"><figcaption>Figure 1 · dc-01 VM booting in VMware Workstation</figcaption></figure></div>
   <div class="step"><span class="n">Step 2</span><h3>Give the server a static address</h3><p>192.168.1.10/24, gateway 192.168.1.1 (shown here with the first plan, .137.10). A DC must never use DHCP, or clients lose their DNS server.</p><figure><img src="img/c002.jpg" alt="Static IPv4 configuration" loading="lazy"><figcaption>Figure 2 · Static IPv4 settings on Ethernet0</figcaption></figure></div>
   <div class="step"><span class="n">Step 3</span><h3>Rename the server before promotion</h3><p>Hostname set to SRV-VDC while still in WORKGROUP: renaming a DC afterwards is risky.</p><figure><img src="img/c003.jpg" alt="Server Manager local server properties" loading="lazy"><figcaption>Figure 3 · SRV-VDC properties before promotion</figcaption></figure></div>
-  <div class="step"><span class="n">Step 4</span><h3>Install AD DS and promote a new forest</h3><p>Role <i>Active Directory Domain Services</i>, then <i>Promote this server</i> → <i>Add a new forest</i> → root domain <code>lab.local</code>, DNS server and Global Catalog, DSRM password set.</p><div class="pending">Screenshot to add: promotion wizard or <code>Get-ADDomain</code> output (see annex)</div></div>
+  <div class="step"><span class="n">Step 4</span><h3>Install AD DS and promote a new forest</h3><p>Role <i>Active Directory Domain Services</i>, then <i>Promote this server</i> → <i>Add a new forest</i> → root domain <code>lab.local</code>, DNS server and Global Catalog, DSRM password set.</p><p>The new domain <code>lab.local</code> is visible in every following screenshot (Figures 5, 6, 10 and 11).</p><div class="pending">Screenshot coming · Get-ADDomain output (DNSRoot lab.local, NetBIOS LAB)</div></div>
   <div class="step"><span class="n">Step 5</span><h3>Verify DNS</h3><p>After promotion the DC is its own DNS server (<code>::1</code>) and forwards external names, so both lab.local and internet names resolve.</p><figure><img src="img/c004.jpg" alt="nslookup test" loading="lazy"><figcaption>Figure 4 · nslookup answered by the DC</figcaption></figure></div>
   <div class="step"><span class="n">Step 6</span><h3>Define the AD site and subnet</h3><p>Default site renamed Esprit-DC and lab subnet attached, so clients locate the closest DC.</p><figure><img src="img/c005.jpg" alt="Sites and Services" loading="lazy"><figcaption>Figure 5 · Site Esprit-DC with server SRV-VDC</figcaption></figure></div>
   <div class="step"><span class="n">Step 7</span><h3>Attach the lab subnet</h3><p>Subnet object linked to Esprit-DC (192.168.1.0/24 after re-addressing).</p><figure><img src="img/c006.jpg" alt="New subnet" loading="lazy"><figcaption>Figure 6 · Subnet 192.168.137.0/24 created</figcaption></figure></div>
@@ -354,7 +354,7 @@ footer{font-size:14px;color:var(--mute)}
   <div class="step"><span class="n">Step 12</span><h3>Create the security groups</h3><p>GG_Engineering and GG_Finance, global security groups in OU Groups.</p><figure><img src="img/c013.jpg" alt="Groups OU" loading="lazy"><figcaption>Figure 11 · Groups in OU=Groups</figcaption></figure></div>
   <div class="step"><span class="n">Step 13</span><h3>Create the user accounts</h3><p>Employee accounts E001, E002 and E003 created in OU Employees with their department, title and mail, and placed in their department group (GG_Engineering or GG_Finance). They were provisioned automatically from the HR file through midPoint; the details are in the Lab 2 report.</p><figure><img src="img/c110.jpg" alt="Get-ADUser output for E001 to E003" loading="lazy"><figcaption>Figure 12 · Users of OU=Employees with attributes and group membership</figcaption></figure></div>
   <div class="step"><span class="n">Step 14</span><h3>Create the service account</h3><p><code>midpoint-srv</code> in OU ServiceAccounts, then rights delegated with <code>dsacls</code> on OU Employees and OU Groups only.</p><figure><img src="img/c014.jpg" alt="ServiceAccounts OU" loading="lazy"><figcaption>Figure 13 · midpoint-srv and the full OU tree</figcaption></figure></div>
-  <div class="step"><span class="n">Step 15</span><h3>Complete OUs and administrative accounts</h3><p>OUs Servers and Privileged, adm-* accounts in GG_Tier0_Admins, members' standard accounts in Students (annex script).</p><div class="pending">Screenshot to add: output of the evidence commands in the annex</div></div>
+  <div class="step"><span class="n">Step 15</span><h3>Add the Tier-0 structure and member accounts</h3><p>OUs Servers and Privileged created, one named <code>adm-*</code> account per member placed in <code>GG_Tier0_Admins</code> (member of Domain Admins), and one standard account per member in OU Students.</p><div class="pending">Screenshot coming · ADUC tree with every OU</div><div class="pending">Screenshot coming · Get-ADUser on OU Privileged and OU Students</div><div class="pending">Screenshot coming · Get-ADGroupMember GG_Tier0_Admins</div></div>
  </div>
 </div></section>
 
@@ -368,7 +368,7 @@ footer{font-size:14px;color:var(--mute)}
    <li>Separate OUs for users, groups, services, servers and privileged accounts</li>
    <li>Least-privilege delegation for <code>midpoint-srv</code> instead of Domain Admin</li>
    <li>LDAPS 636 with an AD CS certificate for every integration</li>
-   <li>Named <code>adm-*</code> accounts separate from daily accounts</li>
+   <li>Named <code>adm-*</code> accounts in OU Privileged, separate from daily accounts</li>
   </ul></div>
   <div><h3>Next steps for a production design</h3><ul>
    <li>A second DC for redundancy and replication</li>
@@ -382,33 +382,11 @@ footer{font-size:14px;color:var(--mute)}
 </div></section>
 
 <section class="band" id="annex"><div class="wrap">
- <h2>Annex: PowerShell used to complete the structure and collect evidence</h2>
- <div class="codehead"><b>Create OUs, admin and member accounts (run on SRV-VDC)</b><button type="button" data-copy="c1">Copy</button></div>
-<pre id="c1">Import-Module ActiveDirectory
-$base = "DC=lab,DC=local"
-foreach ($ou in "Servers","Privileged") {
-  New-ADOrganizationalUnit -Name $ou -Path $base -ProtectedFromAccidentalDeletion $true
-}
-New-ADGroup -Name "GG_Tier0_Admins" -GroupScope Global -GroupCategory Security -Path "OU=Privileged,$base"
-Add-ADGroupMember -Identity "Domain Admins" -Members "GG_Tier0_Admins"
-$pwd = Read-Host "Initial password" -AsSecureString
-foreach ($m in "ons","wassim","bilal","moez","dhia","arij") {
-  New-ADUser -Name $m -SamAccountName $m -UserPrincipalName "$m@lab.local" -Path "OU=Students,$base" -AccountPassword $pwd -Enabled $true -ChangePasswordAtLogon $true
-  New-ADUser -Name "adm-$m" -SamAccountName "adm-$m" -UserPrincipalName "adm-$m@lab.local" -Path "OU=Privileged,$base" -AccountPassword $pwd -Enabled $true
-  Add-ADGroupMember -Identity "GG_Tier0_Admins" -Members "adm-$m"
-}</pre>
- <div class="codehead"><b>Evidence commands</b><button type="button" data-copy="c2">Copy</button></div>
-<pre id="c2">Get-ADForest | Select-Object Name, ForestMode, Domains, GlobalCatalogs
-Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode, PDCEmulator
-Get-ADOrganizationalUnit -Filter * | Select-Object Name, DistinguishedName
-Get-ADUser -Filter * -SearchBase "DC=lab,DC=local" | Where-Object DistinguishedName -match "OU=" | Select-Object SamAccountName, DistinguishedName
-Get-ADGroup -Filter 'Name -like "GG_*"' | Select-Object Name, GroupScope, DistinguishedName
-Get-ADGroupMember "GG_Tier0_Admins" | Select-Object SamAccountName</pre>
- <h3>Original team sketch</h3>
+ <h2>Annex: original team sketch</h2>
  <figure style="max-width:760px"><img src="img/c000.jpg" alt="First architecture sketch" loading="lazy"><figcaption>Figure 14 · First version of the architecture drawn by the team, refined above with tiers, protocols and ports</figcaption></figure>
 </div></section>
 
-<footer class="band top"><div class="wrap">IAM project · Lab 1 Directory Deployment · Group G2 · ESPRIT 4CCE19 2026–2027</div></footer>
+<footer class="band top"><div class="wrap">IAM project · Lab 1 Directory Deployment · Group G2 · ESPRIT 4CCE 2026–2027</div></footer>
 
 <script>
 {
