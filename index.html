@@ -89,6 +89,7 @@ footer{font-size:14px;color:var(--mute)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:220px}}
 .top .wrap{text-align:center}.top .lead{margin-inline:auto}.meta{justify-content:center}
 .wrap>h2,.wrap>h3{text-align:center}.wrap>h2+p{text-align:center;margin-inline:auto}
+@media(min-width:901px){nav .scroll{flex-wrap:wrap;overflow:visible}}
 @media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.grid2,.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.wide{display:none}.narrow{display:block}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:600;flex:none}}
@@ -111,7 +112,7 @@ footer{font-size:14px;color:var(--mute)}
    <span>Lab 1 · <b>Directory Deployment</b></span>
    <span>Deliverable <b>IAM_Architecture_Concepts_G2</b></span>
    <span>Group <b>G2</b> · Ons Nagara, Wassim Saadli, Bilal El Eter, Moez Touil, Dhia Eddine Djebbi, Arij Ben Salem</span>
-   <span><b>ESPRIT</b> · 4CCE · 2026–2027</span>
+   <span><b>ESPRIT</b> · 4CCE19 · 2026–2027</span>
   </div>
  </div>
  </div>
@@ -238,7 +239,7 @@ footer{font-size:14px;color:var(--mute)}
      <tr><td>AD site</td><td>Esprit-DC, linked to 192.168.1.0/24</td></tr>
     </tbody>
    </table></div>
-   <p style="margin-top:12px;font-size:15px">Only the domain controller has a static address: clients find it through DNS, so it must never change. Every other machine gets its address dynamically. The DC was first installed on <code>192.168.137.0/24</code> (the Phase 3 screenshots show this first plan), then moved to <code>192.168.1.0/24</code> on a bridged adapter so all lab VMs share one network.</p>
+   <p style="margin-top:12px;font-size:15px">Only the domain controller has a static address: clients find it through DNS, so it must never change. Every other machine gets its address dynamically. The DC was first installed on <code>192.168.137.0/24</code> (the Phase 3 screenshots show this first plan), then moved to <code>192.168.1.0/24</code> on a bridged adapter so all lab VMs share one network.</p><figure style="margin-top:14px"><img src="img/c051.jpg" alt="Ping and LDAPS test from the Ubuntu VM to the DC" loading="lazy"><figcaption>Figure 1 · A lab VM (192.168.1.x, DHCP) reaches the DC at 192.168.1.10: ping and LDAPS 636 succeed</figcaption></figure>
   </div>
  </div>
 </div></section>
@@ -340,21 +341,22 @@ footer{font-size:14px;color:var(--mute)}
 <section class="band" id="install"><div class="wrap">
  <h2>Phase 3: installation, step by step with evidence</h2>
  <div class="steps">
-  <div class="step"><span class="n">Step 1</span><h3>Create the dc-01 virtual machine</h3><p>Windows Server 2022 Standard Evaluation on VMware Workstation, UEFI boot, 2 GB RAM.</p><figure><img src="img/c001.jpg" alt="dc-01 boot manager" loading="lazy"><figcaption>Figure 1 · dc-01 VM booting in VMware Workstation</figcaption></figure></div>
-  <div class="step"><span class="n">Step 2</span><h3>Give the server a static address</h3><p>192.168.1.10/24, gateway 192.168.1.1 (shown here with the first plan, .137.10). A DC must never use DHCP, or clients lose their DNS server.</p><figure><img src="img/c002.jpg" alt="Static IPv4 configuration" loading="lazy"><figcaption>Figure 2 · Static IPv4 settings on Ethernet0</figcaption></figure></div>
-  <div class="step"><span class="n">Step 3</span><h3>Rename the server before promotion</h3><p>Hostname set to SRV-VDC while still in WORKGROUP: renaming a DC afterwards is risky.</p><figure><img src="img/c003.jpg" alt="Server Manager local server properties" loading="lazy"><figcaption>Figure 3 · SRV-VDC properties before promotion</figcaption></figure></div>
-  <div class="step"><span class="n">Step 4</span><h3>Install AD DS and promote a new forest</h3><p>Role <i>Active Directory Domain Services</i>, then <i>Promote this server</i> → <i>Add a new forest</i> → root domain <code>lab.local</code>, DNS server and Global Catalog, DSRM password set.</p><p>The new domain <code>lab.local</code> is visible in every following screenshot (Figures 5, 6, 10 and 11).</p><div class="pending">Screenshot coming · Get-ADDomain output (DNSRoot lab.local, NetBIOS LAB)</div></div>
-  <div class="step"><span class="n">Step 5</span><h3>Verify DNS</h3><p>After promotion the DC is its own DNS server (<code>::1</code>) and forwards external names, so both lab.local and internet names resolve.</p><figure><img src="img/c004.jpg" alt="nslookup test" loading="lazy"><figcaption>Figure 4 · nslookup answered by the DC</figcaption></figure></div>
-  <div class="step"><span class="n">Step 6</span><h3>Define the AD site and subnet</h3><p>Default site renamed Esprit-DC and lab subnet attached, so clients locate the closest DC.</p><figure><img src="img/c005.jpg" alt="Sites and Services" loading="lazy"><figcaption>Figure 5 · Site Esprit-DC with server SRV-VDC</figcaption></figure></div>
-  <div class="step"><span class="n">Step 7</span><h3>Attach the lab subnet</h3><p>Subnet object linked to Esprit-DC (192.168.1.0/24 after re-addressing).</p><figure><img src="img/c006.jpg" alt="New subnet" loading="lazy"><figcaption>Figure 6 · Subnet 192.168.137.0/24 created</figcaption></figure></div>
-  <div class="step"><span class="n">Step 8</span><h3>Install the DHCP role</h3><p>DHCP Server with its management tools, then authorised in AD.</p><figure><img src="img/c007.jpg" alt="DHCP role installation" loading="lazy"><figcaption>Figure 7 · DHCP Server role confirmation</figcaption></figure></div>
-  <div class="step"><span class="n">Step 9</span><h3>Create the client scope</h3><p>Pool .11 – .30 with a /24 mask for CL01–CL06, now 192.168.1.11 – 192.168.1.30.</p><figure><img src="img/c008.jpg" alt="DHCP scope range" loading="lazy"><figcaption>Figure 8 · DHCP scope address range</figcaption></figure></div>
-  <div class="step"><span class="n">Step 10</span><h3>Set the default gateway option</h3><p>Router option 003 = 192.168.1.1 so clients reach outside the lab.</p><figure><img src="img/c010.jpg" alt="DHCP router option" loading="lazy"><figcaption>Figure 9 · Router (default gateway) option</figcaption></figure></div>
-  <div class="step"><span class="n">Step 11</span><h3>Build the OU structure</h3><p>OUs created with <i>Protect from accidental deletion</i> enabled.</p><figure><img src="img/c011.jpg" alt="New OU Students" loading="lazy"><figcaption>Figure 10 · Creating OU Students under lab.local</figcaption></figure></div>
-  <div class="step"><span class="n">Step 12</span><h3>Create the security groups</h3><p>GG_Engineering and GG_Finance, global security groups in OU Groups.</p><figure><img src="img/c013.jpg" alt="Groups OU" loading="lazy"><figcaption>Figure 11 · Groups in OU=Groups</figcaption></figure></div>
-  <div class="step"><span class="n">Step 13</span><h3>Create the user accounts</h3><p>Employee accounts E001, E002 and E003 created in OU Employees with their department, title and mail, and placed in their department group (GG_Engineering or GG_Finance). They were provisioned automatically from the HR file through midPoint; the details are in the Lab 2 report.</p><figure><img src="img/c110.jpg" alt="Get-ADUser output for E001 to E003" loading="lazy"><figcaption>Figure 12 · Users of OU=Employees with attributes and group membership</figcaption></figure></div>
-  <div class="step"><span class="n">Step 14</span><h3>Create the service account</h3><p><code>midpoint-srv</code> in OU ServiceAccounts, then rights delegated with <code>dsacls</code> on OU Employees and OU Groups only.</p><figure><img src="img/c014.jpg" alt="ServiceAccounts OU" loading="lazy"><figcaption>Figure 13 · midpoint-srv and the full OU tree</figcaption></figure></div>
+  <div class="step"><span class="n">Step 1</span><h3>Create the dc-01 virtual machine</h3><p>Windows Server 2022 Standard Evaluation on VMware Workstation, UEFI boot, 2 GB RAM.</p><figure><img src="img/c001.jpg" alt="dc-01 boot manager" loading="lazy"><figcaption>Figure 2 · dc-01 VM booting in VMware Workstation</figcaption></figure></div>
+  <div class="step"><span class="n">Step 2</span><h3>Give the server a static address</h3><p>192.168.1.10/24, gateway 192.168.1.1 (shown here with the first plan, .137.10). A DC must never use DHCP, or clients lose their DNS server.</p><figure><img src="img/c002.jpg" alt="Static IPv4 configuration" loading="lazy"><figcaption>Figure 3 · Static IPv4 settings on Ethernet0</figcaption></figure></div>
+  <div class="step"><span class="n">Step 3</span><h3>Rename the server before promotion</h3><p>Hostname set to SRV-VDC while still in WORKGROUP: renaming a DC afterwards is risky.</p><figure><img src="img/c003.jpg" alt="Server Manager local server properties" loading="lazy"><figcaption>Figure 4 · SRV-VDC properties before promotion</figcaption></figure></div>
+  <div class="step"><span class="n">Step 4</span><h3>Install AD DS and promote a new forest</h3><p>Role <i>Active Directory Domain Services</i>, then <i>Promote this server</i> → <i>Add a new forest</i> → root domain <code>lab.local</code>, DNS server and Global Catalog, DSRM password set.</p><p>The new domain <code>lab.local</code> is visible in every following screenshot (Figures 6, 7, 11 and 12).</p><div class="pending">Screenshot coming · Get-ADDomain output (DNSRoot lab.local, NetBIOS LAB)</div></div>
+  <div class="step"><span class="n">Step 5</span><h3>Verify DNS</h3><p>After promotion the DC is its own DNS server (<code>::1</code>) and forwards external names, so both lab.local and internet names resolve.</p><figure><img src="img/c004.jpg" alt="nslookup test" loading="lazy"><figcaption>Figure 5 · nslookup answered by the DC</figcaption></figure></div>
+  <div class="step"><span class="n">Step 6</span><h3>Define the AD site and subnet</h3><p>Default site renamed Esprit-DC and lab subnet attached, so clients locate the closest DC.</p><figure><img src="img/c005.jpg" alt="Sites and Services" loading="lazy"><figcaption>Figure 6 · Site Esprit-DC with server SRV-VDC</figcaption></figure></div>
+  <div class="step"><span class="n">Step 7</span><h3>Attach the lab subnet</h3><p>Subnet object linked to Esprit-DC (192.168.1.0/24 after re-addressing).</p><figure><img src="img/c006.jpg" alt="New subnet" loading="lazy"><figcaption>Figure 7 · Subnet 192.168.137.0/24 created</figcaption></figure></div>
+  <div class="step"><span class="n">Step 8</span><h3>Install the DHCP role</h3><p>DHCP Server with its management tools, then authorised in AD.</p><figure><img src="img/c007.jpg" alt="DHCP role installation" loading="lazy"><figcaption>Figure 8 · DHCP Server role confirmation</figcaption></figure></div>
+  <div class="step"><span class="n">Step 9</span><h3>Create the client scope</h3><p>Pool .11 – .30 with a /24 mask for CL01–CL06, now 192.168.1.11 – 192.168.1.30.</p><figure><img src="img/c008.jpg" alt="DHCP scope range" loading="lazy"><figcaption>Figure 9 · DHCP scope address range</figcaption></figure></div>
+  <div class="step"><span class="n">Step 10</span><h3>Set the default gateway option</h3><p>Router option 003 = 192.168.1.1 so clients reach outside the lab.</p><figure><img src="img/c010.jpg" alt="DHCP router option" loading="lazy"><figcaption>Figure 10 · Router (default gateway) option</figcaption></figure></div>
+  <div class="step"><span class="n">Step 11</span><h3>Build the OU structure</h3><p>OUs created with <i>Protect from accidental deletion</i> enabled.</p><figure><img src="img/c011.jpg" alt="New OU Students" loading="lazy"><figcaption>Figure 11 · Creating OU Students under lab.local</figcaption></figure></div>
+  <div class="step"><span class="n">Step 12</span><h3>Create the security groups</h3><p>GG_Engineering and GG_Finance, global security groups in OU Groups.</p><figure><img src="img/c013.jpg" alt="Groups OU" loading="lazy"><figcaption>Figure 12 · Groups in OU=Groups</figcaption></figure></div>
+  <div class="step"><span class="n">Step 13</span><h3>Create the user accounts</h3><p>Employee accounts E001, E002 and E003 created in OU Employees with their department, title and mail, and placed in their department group (GG_Engineering or GG_Finance). They were provisioned automatically from the HR file through midPoint; the details are in the Lab 2 report.</p><figure><img src="img/c110.jpg" alt="Get-ADUser output for E001 to E003" loading="lazy"><figcaption>Figure 13 · Users of OU=Employees with attributes and group membership</figcaption></figure></div>
+  <div class="step"><span class="n">Step 14</span><h3>Create the service account</h3><p><code>midpoint-srv</code> in OU ServiceAccounts, then rights delegated with <code>dsacls</code> on OU Employees and OU Groups only.</p><figure><img src="img/c014.jpg" alt="ServiceAccounts OU" loading="lazy"><figcaption>Figure 14 · midpoint-srv and the full OU tree</figcaption></figure></div>
   <div class="step"><span class="n">Step 15</span><h3>Add the Tier-0 structure and member accounts</h3><p>OUs Servers and Privileged created, one named <code>adm-*</code> account per member placed in <code>GG_Tier0_Admins</code> (member of Domain Admins), and one standard account per member in OU Students.</p><div class="pending">Screenshot coming · ADUC tree with every OU</div><div class="pending">Screenshot coming · Get-ADUser on OU Privileged and OU Students</div><div class="pending">Screenshot coming · Get-ADGroupMember GG_Tier0_Admins</div></div>
+  <div class="step"><span class="n">Step 16</span><h3>Verify authentication and authorization</h3><p>A domain account signs in against the DC with <code>runas /user:LAB\ons cmd</code>; <code>whoami /groups</code> in the new session shows the identity and the groups AD returned in its Kerberos token.</p><div class="pending">Screenshot coming · runas + whoami /groups for LAB\ons</div></div>
  </div>
 </div></section>
 
@@ -383,10 +385,10 @@ footer{font-size:14px;color:var(--mute)}
 
 <section class="band" id="annex"><div class="wrap">
  <h2>Annex: original team sketch</h2>
- <figure style="max-width:760px"><img src="img/c000.jpg" alt="First architecture sketch" loading="lazy"><figcaption>Figure 14 · First version of the architecture drawn by the team, refined above with tiers, protocols and ports</figcaption></figure>
+ <figure style="max-width:760px;margin:0 auto;text-align:center"><img src="img/c000.jpg" alt="First architecture sketch" loading="lazy"><figcaption>Figure 15 · First version of the architecture drawn by the team, refined above with tiers, protocols and ports</figcaption></figure>
 </div></section>
 
-<footer class="band top"><div class="wrap">IAM project · Lab 1 Directory Deployment · Group G2 · ESPRIT 4CCE 2026–2027</div></footer>
+<footer class="band top"><div class="wrap">IAM project · Lab 1 Directory Deployment · Group G2 · ESPRIT 4CCE19 2026–2027</div></footer>
 
 <script>
 {
