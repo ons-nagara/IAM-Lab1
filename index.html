@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -31,7 +31,8 @@ a{color:var(--blue)}
 .meta b{color:var(--ink);font-weight:600}
 .lead{font-size:18px;margin-top:18px;max-width:78ch}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
-nav .scroll{display:flex;gap:4px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+nav .scroll{display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+#theme{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
 nav a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 12px;border-radius:6px}
 nav a:hover,nav a:focus-visible{background:var(--panel);outline:none}
 .scroll{overflow-x:auto}
@@ -116,6 +117,7 @@ footer{font-size:14px;color:var(--mute)}
 
 <nav aria-label="Sections"><div class="scroll">
  <a href="#arch">Architecture</a><a href="#env">Environment</a><a href="#roles">AD responsibilities</a><a href="#concepts">AD concepts</a><a href="#design">AD design</a><a href="#objects">Objects</a><a href="#install">Installation</a><a href="#hardening">Best practices</a><a href="#annex">Annex</a>
+ <button type="button" id="theme" aria-label="Switch between day and night mode"><span id="tico">☾</span><span id="tlab">Night mode</span></button>
 </div></nav>
 
 <section class="band" id="arch"><div class="wrap">
@@ -163,7 +165,7 @@ footer{font-size:14px;color:var(--mute)}
    <use href="#nd" x="435" y="525"/><text x="550" y="558" text-anchor="middle" font-weight="600" font-size="16">Domain users</text><text x="550" y="580" text-anchor="middle" font-size="13" fill="var(--mute)">OU Employees, OU Students</text>
    <use href="#nd" x="810" y="525"/><text x="925" y="558" text-anchor="middle" font-weight="600" font-size="16">Administrators adm-*</text><text x="925" y="580" text-anchor="middle" font-size="13" fill="var(--mute)">OU Privileged, check-out on demand</text>
 
-   <text class="lab" x="352" y="74" text-anchor="middle">CSV · live sync 60 s</text>
+   <text class="lab" x="352" y="74" text-anchor="middle">CSV · HR feed</text>
    <text class="lab" x="562" y="164">① LDAPS 636 · provisioning</text>
    <text class="lab" x="955" y="190">read-only audit</text>
    <text class="lab" x="190" y="337">② LDAPS 636 · federation</text>
@@ -177,7 +179,7 @@ footer{font-size:14px;color:var(--mute)}
  <div class="fig narrow" aria-label="IAM architecture, vertical">
   <div class="nflow">
    <div class="nnode"><b>HR source</b>users.csv, joiners, movers, leavers</div>
-   <div class="narr">CSV · live sync 60 s</div>
+   <div class="narr">CSV · HR feed</div>
    <div class="nnode"><b>midPoint · IGA</b>IGA01 · Ubuntu, Docker, PostgreSQL</div>
    <div class="narr">① LDAPS 636 · provisioning</div>
    <div class="nnode t0"><b>Active Directory · lab.local</b>SRV-VDC · Windows Server 2022 · AD DS, DNS, DHCP · 192.168.1.10</div>
@@ -214,8 +216,8 @@ footer{font-size:14px;color:var(--mute)}
    <div class="scroll"><table class="stack">
     <thead><tr><th>VM</th><th>OS</th><th>Purpose</th><th>Status</th></tr></thead>
     <tbody>
-     <tr><td data-l="VM" class="nw">dc-01 (SRV-VDC)</td><td data-l="OS">Windows Server 2022, 2 GB RAM, 60 GB</td><td data-l="Purpose">Domain controller, DNS, DHCP</td><td data-l="Status"><span class="chip done">Deployed</span></td></tr>
-     <tr><td data-l="VM" class="nw">IGA01</td><td data-l="OS">Ubuntu, 4 GB RAM, 2 vCPU</td><td data-l="Purpose">midPoint in Docker</td><td data-l="Status"><span class="chip done">Deployed (Lab 2)</span></td></tr>
+     <tr><td data-l="VM" class="nw">dc-01 (SRV-VDC)</td><td data-l="OS">Windows Server 2022, 2 GB RAM, 60 GB disk</td><td data-l="Purpose">Domain controller, DNS, DHCP</td><td data-l="Status"><span class="chip done">Deployed</span></td></tr>
+     <tr><td data-l="VM" class="nw">IGA01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">midPoint (IGA)</td><td data-l="Status"><span class="chip todo">Planned (Lab 2)</span></td></tr>
      <tr><td data-l="VM" class="nw">IDP01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">Keycloak</td><td data-l="Status"><span class="chip todo">Planned (Lab 3)</span></td></tr>
      <tr><td data-l="VM" class="nw">PAM01</td><td data-l="OS">Ubuntu</td><td data-l="Purpose">HashiCorp Vault</td><td data-l="Status"><span class="chip todo">Planned (Lab 4)</span></td></tr>
      <tr><td data-l="VM" class="nw">CL01–CL04</td><td data-l="OS">Windows client</td><td data-l="Purpose">One domain-joined client per member</td><td data-l="Status"><span class="chip todo">Planned</span></td></tr>
@@ -229,12 +231,12 @@ footer{font-size:14px;color:var(--mute)}
      <tr><td>Subnet</td><td class="nw">192.168.1.0/24 (bridged)</td></tr>
      <tr><td>Gateway</td><td class="nw">192.168.1.1</td></tr>
      <tr><td>Domain controller</td><td class="nw">192.168.1.10 (static)</td></tr>
-     <tr><td>DHCP pool for clients</td><td class="nw">192.168.1.11 – .30</td></tr>
+     <tr><td>Other VMs and clients</td><td>Dynamic, through DHCP</td></tr>
      <tr><td>DNS for every member</td><td>SRV-VDC (AD-integrated DNS)</td></tr>
      <tr><td>AD site</td><td>Esprit-DC, linked to 192.168.1.0/24</td></tr>
     </tbody>
    </table></div>
-   <p style="margin-top:12px;font-size:15px">The DC was first installed on <code>192.168.137.0/24</code> (the screenshots in Phase 3 show this first plan), then moved to <code>192.168.1.0/24</code> on a bridged adapter so every VM, including midPoint, sits on the same network. Static IP, DHCP scope and site subnet follow the new range.</p>
+   <p style="margin-top:12px;font-size:15px">Only the domain controller has a static address: clients find it through DNS, so it must never change. Every other machine gets its address dynamically. The DC was first installed on <code>192.168.137.0/24</code> (the Phase 3 screenshots show this first plan), then moved to <code>192.168.1.0/24</code> on a bridged adapter so all lab VMs share one network.</p>
   </div>
  </div>
 </div></section>
@@ -303,7 +305,7 @@ footer{font-size:14px;color:var(--mute)}
    <p style="margin-top:14px;font-size:15px">Groups follow the AGDLP naming <code>GG_</code> (global groups by business function). Service and admin accounts are kept out of the user OUs so that GPOs and delegations never apply to them by accident.</p>
   </div>
   <div class="tree" aria-label="OU structure"><span class="ou">lab.local</span>
-├── <span class="ou">Employees</span>        <span class="c">standard users, managed by midPoint</span>
+├── <span class="ou">Employees</span>        <span class="c">employee accounts, reserved for IGA provisioning</span>
 ├── <span class="ou">Students</span>         <span class="c">group members' day-to-day accounts</span>
 ├── <span class="ou">Groups</span>           <span class="c">GG_Engineering, GG_Finance</span>
 ├── <span class="ou">ServiceAccounts</span>  <span class="c">midpoint-srv (delegated, LDAPS bind)</span>
@@ -319,16 +321,13 @@ footer{font-size:14px;color:var(--mute)}
  <div class="scroll"><table class="stack">
   <thead><tr><th>Type</th><th>Name</th><th>Location</th><th>Purpose</th><th>Status</th></tr></thead>
   <tbody>
-   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E001 · Alice Martin</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Engineering, Security Engineer</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
-   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E002 · Bob Chen</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Finance, Analyst</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
-   <tr><td data-l="Type">User</td><td data-l="Name" class="nw">E003 · Sara Ben Ali</td><td data-l="Location">OU=Employees</td><td data-l="Purpose">Test identity for joiner, mover, leaver</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">User</td><td data-l="Name" class="nw">ons, wassim, moez, arij</td><td data-l="Location">OU=Students</td><td data-l="Purpose">Members' standard accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Engineering</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Engineering access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Finance</td><td data-l="Location">OU=Groups</td><td data-l="Purpose">Global security group, Finance access</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
    <tr><td data-l="Type">Group</td><td data-l="Name" class="nw">GG_Tier0_Admins</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Member of Domain Admins; holds adm-* only</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
    <tr><td data-l="Type">Admin</td><td data-l="Name" class="nw">Administrator</td><td data-l="Location">CN=Users</td><td data-l="Purpose">Built-in break-glass account, not used daily</td><td data-l="Status"><span class="chip done">Exists</span></td></tr>
    <tr><td data-l="Type">Admin</td><td data-l="Name" class="nw">adm-ons, adm-wassim, adm-moez, adm-arij</td><td data-l="Location">OU=Privileged</td><td data-l="Purpose">Named admin accounts, separate from daily accounts</td><td data-l="Status"><span class="chip todo">Script in annex</span></td></tr>
-   <tr><td data-l="Type">Service</td><td data-l="Name" class="nw">midpoint-srv</td><td data-l="Location">OU=ServiceAccounts</td><td data-l="Purpose">midPoint bind account, full control on Employees and Groups only</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
+   <tr><td data-l="Type">Service</td><td data-l="Name" class="nw">midpoint-srv</td><td data-l="Location">OU=ServiceAccounts</td><td data-l="Purpose">Dedicated bind account for the future IGA integration, rights delegated on Employees and Groups only</td><td data-l="Status"><span class="chip done">Created</span></td></tr>
   </tbody>
  </table></div>
 </div></section>
@@ -407,6 +406,11 @@ Get-ADGroupMember "GG_Tier0_Admins" | Select-Object SamAccountName</pre>
 
 <script>
 {
+ const root = document.documentElement;
+ const setT = t => { root.dataset.theme = t; document.getElementById('tlab').textContent = t === 'dark' ? 'Day mode' : 'Night mode'; document.getElementById('tico').textContent = t === 'dark' ? '☀' : '☾'; };
+ let saved = null; try { saved = localStorage.getItem('iam-theme'); } catch (e) {}
+ setT(saved === 'dark' ? 'dark' : 'light');
+ document.getElementById('theme').addEventListener('click', () => { const t = root.dataset.theme === 'dark' ? 'light' : 'dark'; setT(t); try { localStorage.setItem('iam-theme', t); } catch (e) {} });
  for (const b of document.querySelectorAll('button[data-copy]')) {
   b.addEventListener('click', async () => {
    const t = document.getElementById(b.dataset.copy).textContent;
